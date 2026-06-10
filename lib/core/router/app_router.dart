@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:twitter_app/feature/auth/screens/auth_screen.dart';
 
 import '../../feature/home/screens/home_screen.dart';
 import '../../feature/home/screens/tweet_details_screen.dart';
@@ -7,6 +8,7 @@ class AppRouter {
   const AppRouter._();
 
   static const String home = '/';
+  static const String auth = '/auth';
   static const String tweetDetails = '/tweet-details';
 
   static Route<dynamic> onGenerateRoute(RouteSettings settings) {
@@ -15,6 +17,11 @@ class AppRouter {
         return _buildRoute(
           settings: settings,
           child: const HomeScreen(),
+        );
+      case auth:
+        return _buildRoute(
+          settings: settings,
+          child: const AuthScreen(),
         );
       case tweetDetails:
         final tweet = settings.arguments as Map<String, dynamic>? ?? {};

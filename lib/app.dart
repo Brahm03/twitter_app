@@ -1,7 +1,8 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'core/utils/app_router.dart';
+import 'core/router/app_router.dart';
 import 'core/utils/app_theme.dart';
 import 'feature/home/cubit/home_cubit.dart';
 
@@ -16,7 +17,9 @@ class TwitterApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         title: 'Twitter UI',
         theme: AppTheme.lightTheme,
-        initialRoute: AppRouter.home,
+        initialRoute: FirebaseAuth.instance.currentUser != null
+          ? AppRouter.home
+            : AppRouter.auth,
         onGenerateRoute: AppRouter.onGenerateRoute,
       ),
     );

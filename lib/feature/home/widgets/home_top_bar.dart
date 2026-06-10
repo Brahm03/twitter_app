@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 import '../../../core/consts/app_colors.dart';
@@ -19,7 +20,7 @@ class HomeTopBar extends StatelessWidget implements PreferredSizeWidget {
             width: 34,
             height: 34,
             decoration: const BoxDecoration(
-              color: AppColors.primary,
+              color: Colors.green,
               shape: BoxShape.circle,
             ),
             child: const Icon(
@@ -30,7 +31,7 @@ class HomeTopBar extends StatelessWidget implements PreferredSizeWidget {
           ),
           const SizedBox(width: 12),
           Text(
-            AppStrings.homeTitle,
+            'User ${FirebaseAuth.instance.currentUser?.uid}',
             style: Theme.of(context).textTheme.headlineSmall,
           ),
         ],
